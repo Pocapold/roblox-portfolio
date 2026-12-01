@@ -1,152 +1,338 @@
-<title>Roblox Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<style>
-/* Layout: sticky category bar, then one section per category: clips first, stills in a masonry-ish grid, lightbox for stills. */
-:root{
-  --bg:#f3f4f1; --surface:#ffffff; --fg:#16181a; --muted:#5d6468; --line:#d9dcd6; --accent:#0e7c66; --accent-fg:#ffffff;
-  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter","Segoe UI",system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101214;--surface:#181b1e;--fg:#eceee9;--muted:#9aa2a6;--line:#2a2f33;--accent:#3ed1a8;--accent-fg:#06231b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101214;--surface:#181b1e;--fg:#eceee9;--muted:#9aa2a6;--line:#2a2f33;--accent:#3ed1a8;--accent-fg:#06231b;color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--font-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.wrap{max-width:1240px;margin:0 auto}
-header{padding:48px 0 28px;display:grid;gap:12px}
-h1{font:700 clamp(2.2rem,6vw,3.8rem)/1.02 var(--font-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
-.lede{max-width:62ch;color:var(--muted);margin:0}
-.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:8px;font-variant-numeric:tabular-nums}
-.stats b{font:700 1.4rem var(--font-display);margin-right:6px}
-.stats span{color:var(--muted)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-block:1px solid var(--line);padding:10px 0;margin-bottom:8px}
-nav .wrap{display:flex;gap:8px;flex-wrap:wrap}
-nav button{font:500 14px var(--font-body);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
-nav button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-nav button:focus-visible,.card:focus-visible,.lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-section{padding-top:44px}
-section[hidden]{display:none}
-h2{font:700 1.7rem/1.1 var(--font-display);margin:0 0 6px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 20px;max-width:70ch}
-h3{font:600 12px var(--font-body);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:26px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
-.grid.tall{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
-figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
-figure img,figure video{display:block;width:100%;height:auto;background:#000}
-.card{cursor:zoom-in;padding:0;border:0;background:none;display:block;width:100%}
-.grid.tall img{aspect-ratio:3/4;object-fit:cover}
-.grid:not(.tall):not(.wide) img{aspect-ratio:16/9;object-fit:cover}
-figcaption{padding:9px 12px 11px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
-figcaption b{color:var(--fg);font-weight:500}
-.fallback{padding:0 12px 10px;font-size:12px;color:var(--muted)}
-.fallback a{color:var(--accent)}
-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.lb{position:fixed;inset:0;background:rgba(8,9,10,.92);z-index:50;display:grid;grid-template-rows:1fr auto;padding:16px max(16px,env(safe-area-inset-left,0px));padding-top:calc(16px + env(safe-area-inset-top,0px))}
-.lb[hidden]{display:none}
-.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
-.lb .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#e8eae6;padding-top:12px}
-.lb button{font:500 14px var(--font-body);background:#262b2f;color:#fff;border:1px solid #3a4146;border-radius:6px;padding:8px 14px;cursor:pointer}
-@media (prefers-reduced-motion:no-preference){figure{transition:border-color .15s}figure:hover{border-color:var(--accent)}}
-</style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocapold — Roblox Development</title>
+<meta name="description" content="Roblox environments, avatar items, gameplay systems and animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
 
-<div class="wrap">
-<header>
-  <h1>Roblox Portfolio</h1>
-  <p class="lede">Maps, avatar items, scripting and VFX demos, and animation clips, pulled together from the Portfolio folder on this computer.</p>
-  <div class="stats" id="stats"></div>
+<!-- ============================================================
+     EDIT HERE: your name / handle appears in the header, intro and footer.
+     Search this file for "TO ADD" to find every placeholder.
+     ============================================================ -->
+
+<header class="masthead">
+  <a class="mark" href="#top">Pocapold</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
+
+<main id="top">
+
+<!-- INTRO ------------------------------------------------------ -->
+<section class="intro">
+  <div class="intro-text">
+    <p class="kicker">Roblox development</p>
+    <h1>Environments, avatar items, gameplay systems and animation for Roblox.</h1>
+    <p class="intro-sub">Selected work below: three maps, two armor collections, wearable accessories, a technical systems showcase and a set of animation clips.</p>
+    <a class="intro-link" href="#work">Index of work <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="intro-plate">
+    <img src="img/b2_01.jpg" alt="Dusk Mountain Shrine Village at golden hour: thatched farmhouse, storehouse and a torii gate leading up to the shrine" width="1920" height="1080">
+    <figcaption><span>01</span> Dusk Mountain Shrine Village, golden hour</figcaption>
+  </figure>
+</section>
+
+<!-- INDEX ------------------------------------------------------ -->
+<section class="index" id="work" aria-labelledby="index-h">
+  <h2 id="index-h" class="section-label">Index</h2>
+  <ol class="index-list">
+    <li><a href="#shrine"><span class="n">01</span><span class="t">Dusk Mountain Shrine Village</span><span class="c">Environment</span><span class="m">Video, 9 stills</span></a></li>
+    <li><a href="#candy"><span class="n">02</span><span class="t">Candy Cove</span><span class="c">Environment</span><span class="m">11 stills</span></a></li>
+    <li><a href="#ruins"><span class="n">03</span><span class="t">Ruins District</span><span class="c">Environment, modeling</span><span class="m">10 videos, 13 renders</span></a></li>
+    <li><a href="#armor"><span class="n">04</span><span class="t">Hooded Armor, seven colorways</span><span class="c">Avatar item</span><span class="m">8 stills</span></a></li>
+    <li><a href="#r6"><span class="n">05</span><span class="t">R6 Armor Sets</span><span class="c">Modeling</span><span class="m">6 stills</span></a></li>
+    <li><a href="#ugc"><span class="n">06</span><span class="t">Accessories and Faces</span><span class="c">UGC</span><span class="m">4 stills</span></a></li>
+    <li><a href="#systems"><span class="n">07</span><span class="t">Systems Showcase</span><span class="c">Scripting, UI, VFX</span><span class="m">4 videos, 13 stills</span></a></li>
+    <li><a href="#motion"><span class="n">08</span><span class="t">Animation</span><span class="c">Animation</span><span class="m">4 videos, 1 sheet</span></a></li>
+  </ol>
+</section>
+
+<!-- 01 SHRINE -------------------------------------------------- -->
+<article class="project" id="shrine">
+  <header class="p-head">
+    <span class="p-n">01</span>
+    <h2>Dusk Mountain Shrine Village</h2>
+    <p class="p-type">Environment · Roblox Studio</p>
+  </header>
+  <div class="shrine-lead">
+    <figure class="media">
+      <video src="vid/b2_flythrough.mp4#t=0.1" controls preload="metadata" playsinline width="1280" height="720"></video>
+      <figcaption>Flythrough, 20 s</figcaption>
+    </figure>
+    <div class="p-notes">
+      <p>A small mountain village at golden hour, minutes before the lanterns come on. Laundry has just been hung, firewood is stacked for the night and offerings sit at the hillside shrine.</p>
+      <dl class="spec">
+        <dt>Shrine</dt><dd>Torii gate, 48 stone steps, two-tier main hall, sacred rope between two cedars</dd>
+        <dt>Village</dt><dd>Thatched farmhouse, two-storey tea house with a furnished interior, woodshed, storehouse, footbridge</dd>
+        <dt>Lighting</dt><dd>Golden hour and lantern-lit night</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="shrine-grid">
+    <button class="z a" data-full="img/b2_02.jpg"><img loading="lazy" src="img/b2_02.jpg" alt="Stone steps up to the shrine"><span>Shrine steps</span></button>
+    <button class="z b" data-full="img/b2_03.jpg"><img loading="lazy" src="img/b2_03.jpg" alt="Tea house interior with tatami and low table"><span>Tea house interior</span></button>
+    <button class="z c" data-full="img/b2_05.jpg"><img loading="lazy" src="img/b2_05.jpg" alt="Village at night with lanterns lit"><span>Lanterns, night</span></button>
+    <button class="z d" data-full="img/b2_04.jpg"><img loading="lazy" src="img/b2_04.jpg" alt="Aerial view of the village"><span>Aerial</span></button>
+    <button class="z e" data-full="img/b2_06.jpg"><img loading="lazy" src="img/b2_06.jpg" alt="Lighting comparison, before and after"><span>Lighting, before and after</span></button>
+  </div>
+  <div class="detail-strip">
+    <button class="z" data-full="img/b2_08.jpg"><img loading="lazy" src="img/b2_08.jpg" alt="Shrine forecourt"><span>Forecourt</span></button>
+    <button class="z" data-full="img/b2_12.jpg"><img loading="lazy" src="img/b2_12.jpg" alt="Well yard"><span>Well yard</span></button>
+    <button class="z" data-full="img/b2_13.jpg"><img loading="lazy" src="img/b2_13.jpg" alt="Arched footbridge"><span>Footbridge</span></button>
+  </div>
+</article>
+
+<!-- 02 CANDY --------------------------------------------------- -->
+<article class="project" id="candy">
+  <header class="p-head">
+    <span class="p-n">02</span>
+    <h2>Candy Cove</h2>
+    <p class="p-type">Environment · Roblox Studio</p>
+  </header>
+  <div class="candy-lead">
+    <button class="z" data-full="img/b1_01.jpg"><img loading="lazy" src="img/b1_01.jpg" alt="Aerial view of Candy Cove: a round mint island with an ice-cream tower at its centre"></button>
+    <div class="p-notes">
+      <p>The spawn hub of a pastel candy-island simulator, built to read at a glance on a phone screen. A 114-stud ice-cream tower stands in a tiled plaza, with four zones around it, each in one colour.</p>
+      <dl class="spec">
+        <dt>Zones</dt><dd>Hatchery, shop row, upgrade fountain, portal gate</dd>
+        <dt>Island</dt><dd>360 studs across, in shallow turquoise water</dd>
+        <dt>Part count</dt><dd class="num">624</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="reel" tabindex="0" aria-label="Candy Cove stills, scroll sideways">
+    <button class="z" data-full="img/b1_02.jpg"><img loading="lazy" src="img/b1_02.jpg" alt="Spawn avenue"><span>Spawn avenue</span></button>
+    <button class="z" data-full="img/b1_03.jpg"><img loading="lazy" src="img/b1_03.jpg" alt="Central landmark"><span>Landmark</span></button>
+    <button class="z" data-full="img/b1_04.jpg"><img loading="lazy" src="img/b1_04.jpg" alt="Cafe exterior"><span>Cafe</span></button>
+    <button class="z" data-full="img/b1_05.jpg"><img loading="lazy" src="img/b1_05.jpg" alt="Cafe interior"><span>Cafe interior</span></button>
+    <button class="z" data-full="img/b1_07.jpg"><img loading="lazy" src="img/b1_07.jpg" alt="Gingerbread Lane"><span>Gingerbread Lane</span></button>
+    <button class="z" data-full="img/b1_08.jpg"><img loading="lazy" src="img/b1_08.jpg" alt="Ferris wheel"><span>Ferris wheel</span></button>
+    <button class="z" data-full="img/b1_09.jpg"><img loading="lazy" src="img/b1_09.jpg" alt="Carousel"><span>Carousel</span></button>
+    <button class="z" data-full="img/b1_10.jpg"><img loading="lazy" src="img/b1_10.jpg" alt="Upgrade fountain"><span>Fountain</span></button>
+    <button class="z" data-full="img/b1_11.jpg"><img loading="lazy" src="img/b1_11.jpg" alt="Pier and lighthouse"><span>Pier and lighthouse</span></button>
+    <button class="z" data-full="img/b1_14.jpg"><img loading="lazy" src="img/b1_14.jpg" alt="Portal gate glowing"><span>Portal</span></button>
+  </div>
+</article>
+
+<!-- 03 RUINS --------------------------------------------------- -->
+<article class="project ruins" id="ruins">
+  <header class="p-head">
+    <span class="p-n">03</span>
+    <h2>Ruins District</h2>
+    <p class="p-type">Environment and modeling · Renders</p>
+  </header>
+  <figure class="media wide">
+    <video src="vid/ru_flyover.mp4#t=0.1" controls preload="metadata" playsinline width="1920" height="1080"></video>
+    <figcaption>District flyover, 14 s</figcaption>
+  </figure>
+  <div class="ruins-pair">
+    <button class="z" data-full="img/ru_d2.jpg"><img loading="lazy" src="img/ru_d2.jpg" alt="Street level in the ruins district"><span>Street level</span></button>
+    <button class="z" data-full="img/ru_d3.jpg"><img loading="lazy" src="img/ru_d3.jpg" alt="Aerial view of the ruins district"><span>Aerial</span></button>
+  </div>
+  <div class="viewer" data-viewer>
+    <div class="viewer-intro">
+      <p class="viewer-h">Nine buildings</p>
+      <p>A desert war-ruins district. Each building has its own turntable. Pick one to play it.</p>
+    </div>
+    <ol class="viewer-list">
+      <li><button data-v="ru_b01" data-still="ru_b01" aria-pressed="true"><span>B01</span>Apartment Block</button></li>
+      <li><button data-v="ru_b02" data-still="ru_b02"><span>B02</span>Corner Shop</button></li>
+      <li><button data-v="ru_b03" data-still="ru_b03"><span>B03</span>Collapsed Tower</button></li>
+      <li><button data-v="ru_b04" data-still="ru_b04"><span>B04</span>Concrete Skeleton</button></li>
+      <li><button data-v="ru_b05" data-still="ru_b05"><span>B05</span>Courtyard Block</button></li>
+      <li><button data-v="ru_b06" data-still="ru_b06"><span>B06</span>Split Villa</button></li>
+      <li><button data-v="ru_b07" data-still="ru_b07"><span>B07</span>Balcony Apartments</button></li>
+      <li><button data-v="ru_b08" data-still="ru_b08"><span>B08</span>Minaret Hall</button></li>
+      <li><button data-v="ru_b09" data-still="ru_b09"><span>B09</span>Garage Workshop</button></li>
+    </ol>
+    <div class="viewer-stage">
+      <video data-stage src="vid/ru_b01.mp4#t=0.1" controls preload="metadata" playsinline loop muted width="1920" height="1080"></video>
+      <p class="viewer-cap"><span data-cap>B01 Apartment Block</span> · turntable, 8 s · <button class="textbtn" data-stillbtn>View still</button></p>
+    </div>
+  </div>
+</article>
+
+<!-- 04 ARMOR --------------------------------------------------- -->
+<article class="project band" id="armor">
+  <header class="p-head">
+    <span class="p-n">04</span>
+    <h2>Hooded Armor</h2>
+    <p class="p-type">Avatar item · seven colorways</p>
+  </header>
+  <button class="z lineup" data-full="img/ar_14.webp"><img loading="lazy" src="img/ar_14.webp" alt="The hooded armor set from behind in seven colorways, each with a sword on the back" width="1840" height="340"></button>
+  <p class="band-note">Horned hood, spiked shoulders, cape and a sword carried on the back. One model, seven colour treatments.</p>
+  <ul class="swatches">
+    <li><button class="z" data-full="img/arb_black.jpg"><img loading="lazy" src="img/arb_black.jpg" alt="Black colorway, back"></button><span>Black</span></li>
+    <li><button class="z" data-full="img/arb_white.jpg"><img loading="lazy" src="img/arb_white.jpg" alt="White colorway, back"></button><span>White</span></li>
+    <li><button class="z" data-full="img/arb_gold.jpg"><img loading="lazy" src="img/arb_gold.jpg" alt="Gold colorway, back"></button><span>Gold</span></li>
+    <li><button class="z" data-full="img/arb_blue.jpg"><img loading="lazy" src="img/arb_blue.jpg" alt="Blue colorway, back"></button><span>Blue</span></li>
+    <li><button class="z" data-full="img/arb_green.jpg"><img loading="lazy" src="img/arb_green.jpg" alt="Green colorway, back"></button><span>Green</span></li>
+    <li><button class="z" data-full="img/arb_red.jpg"><img loading="lazy" src="img/arb_red.jpg" alt="Red colorway, back"></button><span>Red</span></li>
+    <li><button class="z" data-full="img/arb_purple.jpg"><img loading="lazy" src="img/arb_purple.jpg" alt="Purple colorway, back"></button><span>Purple</span></li>
+  </ul>
+</article>
+
+<!-- 05 R6 ------------------------------------------------------ -->
+<article class="project band band-2" id="r6">
+  <header class="p-head">
+    <span class="p-n">05</span>
+    <h2>R6 Armor Sets</h2>
+    <p class="p-type">Modeling · five sets, untextured</p>
+  </header>
+  <button class="z lineup" data-full="img/r6_lineup.jpg"><img loading="lazy" src="img/r6_lineup.jpg" alt="Five sculpted R6 armor sets side by side" width="1920" height="560"></button>
+  <div class="r6-row">
+    <button class="z" data-full="img/r6_1.jpg"><img loading="lazy" src="img/r6_1.jpg" alt="Set 1, three-quarter view"><span>Set 1</span></button>
+    <button class="z" data-full="img/r6_2.jpg"><img loading="lazy" src="img/r6_2.jpg" alt="Set 2, three-quarter view"><span>Set 2</span></button>
+    <button class="z" data-full="img/r6_3.jpg"><img loading="lazy" src="img/r6_3.jpg" alt="Set 3, three-quarter view"><span>Set 3</span></button>
+    <button class="z" data-full="img/r6_4.jpg"><img loading="lazy" src="img/r6_4.jpg" alt="Set 4, three-quarter view"><span>Set 4</span></button>
+    <button class="z" data-full="img/r6_5.jpg"><img loading="lazy" src="img/r6_5.jpg" alt="Set 5, three-quarter view"><span>Set 5</span></button>
+  </div>
+</article>
+
+<!-- 06 UGC ----------------------------------------------------- -->
+<article class="project" id="ugc">
+  <header class="p-head">
+    <span class="p-n">06</span>
+    <h2>Accessories and Faces</h2>
+    <p class="p-type">UGC</p>
+  </header>
+  <div class="ugc">
+    <figure><button class="z" data-full="img/mk_front.jpg"><img loading="lazy" src="img/mk_front.jpg" alt="Milk Carton Kitty: a strawberry milk carton with cat ears and a straw"></button><figcaption><b>Milk Carton Kitty</b> Back accessory</figcaption></figure>
+    <figure><button class="z" data-full="img/db_front.jpg"><img loading="lazy" src="img/db_front.jpg" alt="Daifuku Bunny: a round white bunny with a strawberry on its head"></button><figcaption><b>Daifuku Bunny</b> Shoulder accessory</figcaption></figure>
+    <figure><button class="z" data-full="img/fc_ronin.jpg"><img loading="lazy" src="img/fc_ronin.jpg" alt="Ronin Ember face with amber eyes"></button><figcaption><b>Ronin Ember</b> Face</figcaption></figure>
+    <figure><button class="z" data-full="img/fc_sugar.jpg"><img loading="lazy" src="img/fc_sugar.jpg" alt="Sugar Star face with violet eyes"></button><figcaption><b>Sugar Star</b> Face</figcaption></figure>
+  </div>
+</article>
+
+<!-- 07 SYSTEMS ------------------------------------------------- -->
+<article class="project" id="systems">
+  <header class="p-head">
+    <span class="p-n">07</span>
+    <h2>Systems Showcase</h2>
+    <p class="p-type">Scripting · UI · VFX</p>
+  </header>
+  <div class="sys-lead">
+    <figure class="media">
+      <video src="vid/s3_showcase.mp4#t=0.1" controls preload="metadata" playsinline width="1280" height="452"></video>
+      <figcaption>Full showcase, 1 min 21 s</figcaption>
+    </figure>
+    <div class="p-notes">
+      <p>A playable test bench where every system can be tried and inspected live: movement, physics, combat, NPCs and debug tooling, with a 3D main menu and a gameplay HUD.</p>
+      <dl class="spec">
+        <dt>Movement</dt><dd>Sprint, slope-aware slide, 8-direction dash</dd>
+        <dt>Combat</dt><dd>4-stage combo, block and parry, ultimate with a projectile</dd>
+        <dt>UI</dt><dd>3D menu tiles, info board, compass, combo wheel, ability cooldowns</dd>
+        <dt>Tests</dt><dd class="num">50 passed, 0 failed</dd>
+      </dl>
+    </div>
+  </div>
+  <h3 class="sub-h">Interface</h3>
+  <div class="sys-ui">
+    <button class="z" data-full="img/s3_menu.jpg"><img loading="lazy" src="img/s3_menu.jpg" alt="3D main menu with tiles beside the player's avatar"><span>3D main menu</span></button>
+    <button class="z" data-full="img/s3_board.jpg"><img loading="lazy" src="img/s3_board.jpg" alt="Menu info board"><span>Info board</span></button>
+    <button class="z" data-full="img/s3_hud.jpg"><img loading="lazy" src="img/s3_hud.jpg" alt="Gameplay HUD"><span>Gameplay HUD</span></button>
+    <button class="z" data-full="img/s3_zone.jpg"><img loading="lazy" src="img/s3_zone.jpg" alt="Zone banner and enemy marker"><span>Zone banner</span></button>
+  </div>
+  <h3 class="sub-h">Movement, combat and tooling</h3>
+  <div class="sys-mech">
+    <button class="z" data-full="img/s3_dash.jpg"><img loading="lazy" src="img/s3_dash.jpg" alt="Dash"><span>Dash</span></button>
+    <button class="z" data-full="img/s3_slope.jpg"><img loading="lazy" src="img/s3_slope.jpg" alt="Slope slide"><span>Slope slide</span></button>
+    <button class="z" data-full="img/s3_impulse.jpg"><img loading="lazy" src="img/s3_impulse.jpg" alt="Impulse demo"><span>Impulses</span></button>
+    <button class="z" data-full="img/s3_combo.jpg"><img loading="lazy" src="img/s3_combo.jpg" alt="Combo hitbox"><span>Combo hitbox</span></button>
+    <button class="z" data-full="img/s3_block.jpg"><img loading="lazy" src="img/s3_block.jpg" alt="Block"><span>Block</span></button>
+    <button class="z" data-full="img/s3_final.jpg"><img loading="lazy" src="img/s3_final.jpg" alt="Finisher"><span>Finisher</span></button>
+    <button class="z" data-full="img/s3_ult.jpg"><img loading="lazy" src="img/s3_ult.jpg" alt="Ultimate"><span>Ultimate</span></button>
+    <button class="z" data-full="img/s3_path.jpg"><img loading="lazy" src="img/s3_path.jpg" alt="NPC pathfinding"><span>Pathfinding</span></button>
+    <button class="z" data-full="img/s3_debugtools.jpg"><img loading="lazy" src="img/s3_debugtools.jpg" alt="Debug tools panel"><span>Debug tools</span></button>
+  </div>
+  <h3 class="sub-h">More clips</h3>
+  <div class="clips-3">
+    <figure class="media"><video src="vid/s3_clip.mp4#t=0.1" controls preload="metadata" playsinline width="1280" height="452"></video><figcaption>Showcase cut, 16 s</figcaption></figure>
+    <figure class="media"><video src="vid/s2_clip.mp4#t=0.1" controls preload="metadata" playsinline width="1280" height="720"></video><figcaption>Combat system, 15 s</figcaption></figure>
+    <figure class="media"><video src="vid/s1_clip.mp4#t=0.1" controls preload="metadata" playsinline width="1280" height="720"></video><figcaption>Pet hatch and UI, 20 s</figcaption></figure>
+  </div>
+</article>
+
+<!-- 08 MOTION -------------------------------------------------- -->
+<article class="project" id="motion">
+  <header class="p-head">
+    <span class="p-n">08</span>
+    <h2>Animation</h2>
+    <p class="p-type">Character animation and movement</p>
+  </header>
+  <div class="motion">
+    <figure class="media m1"><video src="vid/anim_3.mp4#t=0.1" controls preload="metadata" playsinline width="1920" height="1080"></video><figcaption>Weapon set, 20 s</figcaption></figure>
+    <figure class="media m2"><video src="vid/anim_1.mp4#t=0.1" controls preload="metadata" playsinline width="1920" height="1080"></video><figcaption>Emote, 10 s</figcaption></figure>
+    <figure class="media m3"><video src="vid/sonic_2d.mp4#t=0.1" controls preload="metadata" playsinline width="1920" height="1080"></video><figcaption>Spin dash, 2D, 6 s</figcaption></figure>
+    <figure class="media m4"><video src="vid/sonic_3d.mp4#t=0.1" controls preload="metadata" playsinline width="1920" height="1080"></video><figcaption>Spin dash, 3D, 7 s</figcaption></figure>
+  </div>
+  <div class="sheet">
+    <button class="z" data-full="img/an_ref.jpg"><img loading="lazy" src="img/an_ref.jpg" alt="Sprint cycle reference sheet, 24 frames"></button>
+    <p>Sprint cycle reference, 24 measured frames, used to fit an R15 max-velocity run loop.</p>
+  </div>
+</article>
+
+<!-- CAPABILITIES ----------------------------------------------- -->
+<section class="caps" id="capabilities" aria-labelledby="caps-h">
+  <h2 id="caps-h" class="section-label">Capabilities</h2>
+  <p class="caps-lede">What the work above shows, with where to see it.</p>
+  <dl class="caps-list">
+    <div><dt>Environment building</dt><dd>Stylised and pastel maps, lighting by time of day, interiors, set dressing.</dd><dd class="ref"><a href="#shrine">01</a> <a href="#candy">02</a> <a href="#ruins">03</a></dd></div>
+    <div><dt>Modular building and props</dt><dd>Nine ruined buildings shown as turntables and in a district layout.</dd><dd class="ref"><a href="#ruins">03</a></dd></div>
+    <div><dt>Avatar items and UGC</dt><dd>Layered armor in colorways, back and shoulder accessories, faces.</dd><dd class="ref"><a href="#armor">04</a> <a href="#r6">05</a> <a href="#ugc">06</a></dd></div>
+    <div><dt>Gameplay scripting</dt><dd>Movement, combat, NPC behaviour, physics demos and automated tests.</dd><dd class="ref"><a href="#systems">07</a></dd></div>
+    <div><dt>Game UI</dt><dd>3D menus, HUD, banners, reward pop-ups.</dd><dd class="ref"><a href="#systems">07</a></dd></div>
+    <div><dt>VFX</dt><dd>Ability effects, finishers, spin dash trails.</dd><dd class="ref"><a href="#systems">07</a> <a href="#motion">08</a></dd></div>
+    <div><dt>Animation</dt><dd>Emotes, weapon sets, a reference-fitted sprint cycle.</dd><dd class="ref"><a href="#motion">08</a></dd></div>
+  </dl>
+</section>
+
+<!-- ABOUT ------------------------------------------------------ -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <h2 id="about-h" class="section-label">About</h2>
+  <div class="about-body">
+    <p>I make Roblox environments, avatar items, gameplay systems and animation, and take freelance work across all four.</p>
+    <p class="todo">TO ADD: a sentence or two about yourself, for example how long you have worked on Roblox, the kinds of games you like working on, and whether you are open to long-term roles.</p>
+  </div>
+</section>
+
+<!-- CONTACT ---------------------------------------------------- -->
+<!-- TO ADD: replace each "[...]" with your details. Delete any row you don't want. -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="section-label">Contact</h2>
+  <p class="contact-lede">Available for commissions.</p>
+  <dl class="contact-list">
+    <div><dt>Discord</dt><dd class="todo">[Discord username]</dd></div>
+    <div><dt>Email</dt><dd class="todo">[Email address]</dd></div>
+    <div><dt>Roblox</dt><dd class="todo">[Roblox profile link]</dd></div>
+    <div><dt>X / Twitter</dt><dd class="todo">[Handle]</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>Pocapold</span>
+  <span>Roblox development portfolio</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img id="lb-img" alt="">
+  <div class="lb-bar"><span id="lb-cap"></span><span><button id="lb-prev">Previous</button><button id="lb-next">Next</button><button id="lb-close">Close</button></span></div>
 </div>
-<nav><div class="wrap" id="tabs"></div></nav>
-<main class="wrap" id="main"></main>
-<div class="wrap"><footer>Ruins District pieces are renders, not Roblox screenshots. The silver chain staff is left out because it came from a commission.</footer></div>
 
-<div class="lb" id="lb" hidden role="dialog" aria-label="Image viewer">
-  <img id="lbimg" alt="">
-  <div class="bar"><span id="lbcap"></span><span><button id="prev">Prev</button> <button id="next">Next</button> <button id="close">Close</button></span></div>
-</div>
-
-<script>
-const I=(f,c)=>({img:"img/"+(f.includes(".")?f:f+".jpg"),cap:c});
-const V=(f,c,len)=>({vid:"vid/"+f,cap:c});
-const DATA=[
-{id:"maps",name:"Maps",sub:"Roblox Studio builds and a rendered ruins district.",groups:[
- {t:"Dusk Mountain Shrine Village · golden-hour village",cls:"wide",items:[
-  V("b2_flythrough.mp4","Flythrough, 20 s"),
-  I("b2_01","Hero, golden hour"),I("b2_02","Shrine steps"),I("b2_03","Interior room"),I("b2_04","Aerial"),I("b2_05","Lantern night"),I("b2_06","Lighting before and after"),I("b2_08","Shrine forecourt"),I("b2_12","Well yard"),I("b2_13","Footbridge")]},
- {t:"Candy Cove · pastel simulator hub",cls:"",items:[
-  I("b1_01","Hero aerial"),I("b1_02","Spawn avenue"),I("b1_03","Landmark"),I("b1_04","Cafe exterior"),I("b1_05","Cafe interior"),I("b1_07","Gingerbread Lane"),I("b1_08","Ferris wheel"),I("b1_09","Carousel"),I("b1_10","Fountain"),I("b1_11","Pier and lighthouse"),I("b1_14","Portal glow")]},
- {t:"Ruins District · desert war ruins, renders",cls:"wide",items:[
-  V("ru_flyover.mp4","District flyover"),
-  I("ru_00","All nine buildings"),I("ru_d1","District overview"),I("ru_d2","Street level"),I("ru_d3","Aerial")]},
- {t:"Ruins District · building turntables and heroes",cls:"",items:[
-  V("ru_b01.mp4","Apartment Block turntable"),V("ru_b02.mp4","Corner Shop turntable"),V("ru_b03.mp4","Collapsed Tower turntable"),V("ru_b04.mp4","Concrete Skeleton turntable"),V("ru_b05.mp4","Courtyard Block turntable"),V("ru_b06.mp4","Split Villa turntable"),V("ru_b07.mp4","Balcony Apartments turntable"),V("ru_b08.mp4","Minaret Hall turntable"),V("ru_b09.mp4","Garage Workshop turntable"),
-  I("ru_b01","Apartment Block"),I("ru_b02","Corner Shop"),I("ru_b03","Collapsed Tower"),I("ru_b04","Concrete Skeleton"),I("ru_b05","Courtyard Block"),I("ru_b06","Split Villa"),I("ru_b07","Balcony Apartments"),I("ru_b08","Minaret Hall"),I("ru_b09","Garage Workshop")]}]},
-{id:"models",name:"Models and UGC",sub:"Armor sets, wearable accessories and faces.",groups:[
- {t:"Armor set · dark hooded set, sword on the back",cls:"wide",items:[I("ar_14.webp","Back view, seven colorways")]},
- {t:"Armor set · back view, one per colorway",cls:"tall",items:[I("arb_black","Black, back"),I("arb_white","White, back"),I("arb_gold","Gold, back"),I("arb_blue","Blue, back"),I("arb_green","Green, back"),I("arb_red","Red, back"),I("arb_purple","Purple, back")]},
- {t:"R6 armor sets",cls:"tall",items:[I("r6_1","Set 1"),I("r6_2","Set 2"),I("r6_3","Set 3"),I("r6_4","Set 4"),I("r6_5","Set 5")]},
- {t:"",cls:"wide",items:[I("r6_lineup","R6 armor lineup")]},
- {t:"Milk Carton Kitty and Daifuku Bunny",cls:"tall",items:[I("mk_front","Milk Carton Kitty"),I("db_front","Daifuku Bunny")]},
- {t:"Faces",cls:"tall",items:[I("fc_ronin","Ronin Ember"),I("fc_sugar","Sugar Star")]}]},
-{id:"scripting",name:"Scripting, VFX and UI",sub:"Combat systems, movement demos, menus, HUD and effects.",groups:[
- {t:"Clips",cls:"wide",items:[V("s1_clip.mp4","S1 clip"),V("s2_clip.mp4","S2 combat clip"),V("s3_clip.mp4","S3 clip"),V("s3_showcase.mp4","S3 full showcase")]},
- {t:"S3 showcase · menus, HUD, movement, effects",cls:"wide",items:[I("s3_menu","3D main menu"),I("s3_board","Menu info board"),I("s3_hud","Gameplay HUD"),I("s3_zone","Zone banner"),I("s3_dash","Dash"),I("s3_slope","Slope slide"),I("s3_impulse","Impulses"),I("s3_combo","Combo hitbox"),I("s3_ult","Ultimate"),I("s3_block","Block"),I("s3_final","Finisher"),I("s3_path","Pathfinding"),I("s3_debugtools","Debug tools")]}]},
-{id:"animation",name:"Animation",sub:"Emotes, movement and a Sonic spin dash.",groups:[
- {t:"Clips",cls:"wide",items:[V("anim_1.mp4","Animation 1, 10 s"),V("anim_2.mp4","Animation 2, 10 s"),V("anim_3.mp4","Animation 3, 19 s"),V("sonic_2d.mp4","Sonic spin dash, 2D"),V("sonic_3d.mp4","Sonic spin dash, 3D")]},
- {t:"Sprint reference",cls:"wide",items:[I("an_ref","R15 sprint cycle, 24 frames")]}]}
-];
-
-const $=(s,r=document)=>r.querySelector(s);
-const main=$("#main"),tabs=$("#tabs");
-const stills=[];
-let nI=0,nV=0;
-DATA.forEach(s=>{
-  const sec=document.createElement("section");sec.id=s.id;sec.dataset.cat=s.id;
-  sec.innerHTML=`<h2>${s.name}</h2><p class="sub">${s.sub}</p>`;
-  s.groups.forEach(g=>{
-    if(g.t){const h=document.createElement("h3");h.textContent=g.t;sec.append(h)}
-    const grid=document.createElement("div");grid.className="grid "+g.cls;
-    g.items.forEach(it=>{
-      const f=document.createElement("figure");
-      if(it.vid){
-        nV++;
-        const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=it.vid+"#t=0.1";
-        f.append(v);
-        const c=document.createElement("figcaption");c.innerHTML=`<b>${it.cap}</b><span>Video</span>`;f.append(c);
-      }else{
-        nI++;
-        const idx=stills.length;stills.push(it);
-        const b=document.createElement("button");b.className="card";b.setAttribute("aria-label","View "+it.cap);
-        b.innerHTML=`<img loading="lazy" src="${it.img}" alt="${it.cap}">`;
-        b.onclick=()=>openLB(idx);f.append(b);
-        const c=document.createElement("figcaption");c.innerHTML=`<b>${it.cap}</b>`;f.append(c);
-      }
-      grid.append(f);
-    });
-    sec.append(grid);
-  });
-  main.append(sec);
-});
-$("#stats").innerHTML=`<div><b>${nI}</b><span>images</span></div><div><b>${nV}</b><span>videos</span></div><div><b>${DATA.length}</b><span>categories</span></div>`;
-
-const cats=[{id:"all",name:"All"},...DATA];
-cats.forEach(c=>{
-  const b=document.createElement("button");b.textContent=c.name;b.dataset.id=c.id;
-  b.onclick=()=>show(c.id);tabs.append(b);
-});
-function show(id){
-  [...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
-  document.querySelectorAll("section").forEach(s=>s.hidden=!(id==="all"||s.dataset.cat===id));
-  document.querySelectorAll("video").forEach(v=>v.pause());
-  try{localStorage.setItem("rp-tab",id)}catch(e){}
-}
-let start="all";try{start=localStorage.getItem("rp-tab")||"all"}catch(e){}
-show(cats.some(c=>c.id===start)?start:"all");
-
-let cur=0;const lb=$("#lb"),lbimg=$("#lbimg"),lbcap=$("#lbcap");
-function openLB(i){cur=(i+stills.length)%stills.length;lbimg.src=stills[cur].img;lbimg.alt=stills[cur].cap;lbcap.textContent=stills[cur].cap;lb.hidden=false}
-$("#prev").onclick=()=>openLB(cur-1);$("#next").onclick=()=>openLB(cur+1);$("#close").onclick=()=>lb.hidden=true;
-lb.addEventListener("click",e=>{if(e.target===lb)lb.hidden=true});
-addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowLeft")openLB(cur-1);if(e.key==="ArrowRight")openLB(cur+1)});
-</script>
+<script src="js/site.js"></script>
+</body>
+</html>
