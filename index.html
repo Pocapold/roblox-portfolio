@@ -1,0 +1,152 @@
+<title>Roblox Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky category bar, then one section per category: clips first, stills in a masonry-ish grid, lightbox for stills. */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --fg:#16181a; --muted:#5d6468; --line:#d9dcd6; --accent:#0e7c66; --accent-fg:#ffffff;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101214;--surface:#181b1e;--fg:#eceee9;--muted:#9aa2a6;--line:#2a2f33;--accent:#3ed1a8;--accent-fg:#06231b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101214;--surface:#181b1e;--fg:#eceee9;--muted:#9aa2a6;--line:#2a2f33;--accent:#3ed1a8;--accent-fg:#06231b;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--font-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding:48px 0 28px;display:grid;gap:12px}
+h1{font:700 clamp(2.2rem,6vw,3.8rem)/1.02 var(--font-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:8px;font-variant-numeric:tabular-nums}
+.stats b{font:700 1.4rem var(--font-display);margin-right:6px}
+.stats span{color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-block:1px solid var(--line);padding:10px 0;margin-bottom:8px}
+nav .wrap{display:flex;gap:8px;flex-wrap:wrap}
+nav button{font:500 14px var(--font-body);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+nav button:focus-visible,.card:focus-visible,.lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding-top:44px}
+section[hidden]{display:none}
+h2{font:700 1.7rem/1.1 var(--font-display);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px;max-width:70ch}
+h3{font:600 12px var(--font-body);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.grid.tall{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+figure img,figure video{display:block;width:100%;height:auto;background:#000}
+.card{cursor:zoom-in;padding:0;border:0;background:none;display:block;width:100%}
+.grid.tall img{aspect-ratio:3/4;object-fit:cover}
+.grid:not(.tall):not(.wide) img{aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:9px 12px 11px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+figcaption b{color:var(--fg);font-weight:500}
+.fallback{padding:0 12px 10px;font-size:12px;color:var(--muted)}
+.fallback a{color:var(--accent)}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.lb{position:fixed;inset:0;background:rgba(8,9,10,.92);z-index:50;display:grid;grid-template-rows:1fr auto;padding:16px max(16px,env(safe-area-inset-left,0px));padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
+.lb .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#e8eae6;padding-top:12px}
+.lb button{font:500 14px var(--font-body);background:#262b2f;color:#fff;border:1px solid #3a4146;border-radius:6px;padding:8px 14px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){figure{transition:border-color .15s}figure:hover{border-color:var(--accent)}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Roblox Portfolio</h1>
+  <p class="lede">Maps, avatar items, scripting and VFX demos, and animation clips, pulled together from the Portfolio folder on this computer.</p>
+  <div class="stats" id="stats"></div>
+</header>
+</div>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main"></main>
+<div class="wrap"><footer>Ruins District pieces are renders, not Roblox screenshots. The silver chain staff is left out because it came from a commission.</footer></div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Image viewer">
+  <img id="lbimg" alt="">
+  <div class="bar"><span id="lbcap"></span><span><button id="prev">Prev</button> <button id="next">Next</button> <button id="close">Close</button></span></div>
+</div>
+
+<script>
+const I=(f,c)=>({img:"img/"+(f.includes(".")?f:f+".jpg"),cap:c});
+const V=(f,c,len)=>({vid:"vid/"+f,cap:c});
+const DATA=[
+{id:"maps",name:"Maps",sub:"Roblox Studio builds and a rendered ruins district.",groups:[
+ {t:"Dusk Mountain Shrine Village · golden-hour village",cls:"wide",items:[
+  V("b2_flythrough.mp4","Flythrough, 20 s"),
+  I("b2_01","Hero, golden hour"),I("b2_02","Shrine steps"),I("b2_03","Interior room"),I("b2_04","Aerial"),I("b2_05","Lantern night"),I("b2_06","Lighting before and after"),I("b2_08","Shrine forecourt"),I("b2_12","Well yard"),I("b2_13","Footbridge")]},
+ {t:"Candy Cove · pastel simulator hub",cls:"",items:[
+  I("b1_01","Hero aerial"),I("b1_02","Spawn avenue"),I("b1_03","Landmark"),I("b1_04","Cafe exterior"),I("b1_05","Cafe interior"),I("b1_07","Gingerbread Lane"),I("b1_08","Ferris wheel"),I("b1_09","Carousel"),I("b1_10","Fountain"),I("b1_11","Pier and lighthouse"),I("b1_14","Portal glow")]},
+ {t:"Ruins District · desert war ruins, renders",cls:"wide",items:[
+  V("ru_flyover.mp4","District flyover"),
+  I("ru_00","All nine buildings"),I("ru_d1","District overview"),I("ru_d2","Street level"),I("ru_d3","Aerial")]},
+ {t:"Ruins District · building turntables and heroes",cls:"",items:[
+  V("ru_b01.mp4","Apartment Block turntable"),V("ru_b02.mp4","Corner Shop turntable"),V("ru_b03.mp4","Collapsed Tower turntable"),V("ru_b04.mp4","Concrete Skeleton turntable"),V("ru_b05.mp4","Courtyard Block turntable"),V("ru_b06.mp4","Split Villa turntable"),V("ru_b07.mp4","Balcony Apartments turntable"),V("ru_b08.mp4","Minaret Hall turntable"),V("ru_b09.mp4","Garage Workshop turntable"),
+  I("ru_b01","Apartment Block"),I("ru_b02","Corner Shop"),I("ru_b03","Collapsed Tower"),I("ru_b04","Concrete Skeleton"),I("ru_b05","Courtyard Block"),I("ru_b06","Split Villa"),I("ru_b07","Balcony Apartments"),I("ru_b08","Minaret Hall"),I("ru_b09","Garage Workshop")]}]},
+{id:"models",name:"Models and UGC",sub:"Armor sets, wearable accessories and faces.",groups:[
+ {t:"Armor set · dark hooded set, sword on the back",cls:"wide",items:[I("ar_14.webp","Back view, seven colorways")]},
+ {t:"Armor set · back view, one per colorway",cls:"tall",items:[I("arb_black","Black, back"),I("arb_white","White, back"),I("arb_gold","Gold, back"),I("arb_blue","Blue, back"),I("arb_green","Green, back"),I("arb_red","Red, back"),I("arb_purple","Purple, back")]},
+ {t:"R6 armor sets",cls:"tall",items:[I("r6_1","Set 1"),I("r6_2","Set 2"),I("r6_3","Set 3"),I("r6_4","Set 4"),I("r6_5","Set 5")]},
+ {t:"",cls:"wide",items:[I("r6_lineup","R6 armor lineup")]},
+ {t:"Milk Carton Kitty and Daifuku Bunny",cls:"tall",items:[I("mk_front","Milk Carton Kitty"),I("db_front","Daifuku Bunny")]},
+ {t:"Faces",cls:"tall",items:[I("fc_ronin","Ronin Ember"),I("fc_sugar","Sugar Star")]}]},
+{id:"scripting",name:"Scripting, VFX and UI",sub:"Combat systems, movement demos, menus, HUD and effects.",groups:[
+ {t:"Clips",cls:"wide",items:[V("s1_clip.mp4","S1 clip"),V("s2_clip.mp4","S2 combat clip"),V("s3_clip.mp4","S3 clip"),V("s3_showcase.mp4","S3 full showcase")]},
+ {t:"S3 showcase · menus, HUD, movement, effects",cls:"wide",items:[I("s3_menu","3D main menu"),I("s3_board","Menu info board"),I("s3_hud","Gameplay HUD"),I("s3_zone","Zone banner"),I("s3_dash","Dash"),I("s3_slope","Slope slide"),I("s3_impulse","Impulses"),I("s3_combo","Combo hitbox"),I("s3_ult","Ultimate"),I("s3_block","Block"),I("s3_final","Finisher"),I("s3_path","Pathfinding"),I("s3_debugtools","Debug tools")]}]},
+{id:"animation",name:"Animation",sub:"Emotes, movement and a Sonic spin dash.",groups:[
+ {t:"Clips",cls:"wide",items:[V("anim_1.mp4","Animation 1, 10 s"),V("anim_2.mp4","Animation 2, 10 s"),V("anim_3.mp4","Animation 3, 19 s"),V("sonic_2d.mp4","Sonic spin dash, 2D"),V("sonic_3d.mp4","Sonic spin dash, 3D")]},
+ {t:"Sprint reference",cls:"wide",items:[I("an_ref","R15 sprint cycle, 24 frames")]}]}
+];
+
+const $=(s,r=document)=>r.querySelector(s);
+const main=$("#main"),tabs=$("#tabs");
+const stills=[];
+let nI=0,nV=0;
+DATA.forEach(s=>{
+  const sec=document.createElement("section");sec.id=s.id;sec.dataset.cat=s.id;
+  sec.innerHTML=`<h2>${s.name}</h2><p class="sub">${s.sub}</p>`;
+  s.groups.forEach(g=>{
+    if(g.t){const h=document.createElement("h3");h.textContent=g.t;sec.append(h)}
+    const grid=document.createElement("div");grid.className="grid "+g.cls;
+    g.items.forEach(it=>{
+      const f=document.createElement("figure");
+      if(it.vid){
+        nV++;
+        const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=it.vid+"#t=0.1";
+        f.append(v);
+        const c=document.createElement("figcaption");c.innerHTML=`<b>${it.cap}</b><span>Video</span>`;f.append(c);
+      }else{
+        nI++;
+        const idx=stills.length;stills.push(it);
+        const b=document.createElement("button");b.className="card";b.setAttribute("aria-label","View "+it.cap);
+        b.innerHTML=`<img loading="lazy" src="${it.img}" alt="${it.cap}">`;
+        b.onclick=()=>openLB(idx);f.append(b);
+        const c=document.createElement("figcaption");c.innerHTML=`<b>${it.cap}</b>`;f.append(c);
+      }
+      grid.append(f);
+    });
+    sec.append(grid);
+  });
+  main.append(sec);
+});
+$("#stats").innerHTML=`<div><b>${nI}</b><span>images</span></div><div><b>${nV}</b><span>videos</span></div><div><b>${DATA.length}</b><span>categories</span></div>`;
+
+const cats=[{id:"all",name:"All"},...DATA];
+cats.forEach(c=>{
+  const b=document.createElement("button");b.textContent=c.name;b.dataset.id=c.id;
+  b.onclick=()=>show(c.id);tabs.append(b);
+});
+function show(id){
+  [...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+  document.querySelectorAll("section").forEach(s=>s.hidden=!(id==="all"||s.dataset.cat===id));
+  document.querySelectorAll("video").forEach(v=>v.pause());
+  try{localStorage.setItem("rp-tab",id)}catch(e){}
+}
+let start="all";try{start=localStorage.getItem("rp-tab")||"all"}catch(e){}
+show(cats.some(c=>c.id===start)?start:"all");
+
+let cur=0;const lb=$("#lb"),lbimg=$("#lbimg"),lbcap=$("#lbcap");
+function openLB(i){cur=(i+stills.length)%stills.length;lbimg.src=stills[cur].img;lbimg.alt=stills[cur].cap;lbcap.textContent=stills[cur].cap;lb.hidden=false}
+$("#prev").onclick=()=>openLB(cur-1);$("#next").onclick=()=>openLB(cur+1);$("#close").onclick=()=>lb.hidden=true;
+lb.addEventListener("click",e=>{if(e.target===lb)lb.hidden=true});
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowLeft")openLB(cur-1);if(e.key==="ArrowRight")openLB(cur+1)});
+</script>
